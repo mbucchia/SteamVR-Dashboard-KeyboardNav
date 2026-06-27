@@ -43,11 +43,7 @@ LRESULT __stdcall CallbackProc(int nCode, WPARAM wParam, LPARAM lParam) {
         switch (key->vkCode) {
         case VK_LWIN:
         case VK_RWIN:
-            if (!vr::VROverlay()->IsDashboardVisible()) {
-                vr::VROverlay()->ShowDashboard("system.desktop.1");
-            } else {
-                g_sharedMemory->sendClickEvent = 1;
-            }
+            g_sharedMemory->sendClickEvent = 1;
             break;
         }
     }
