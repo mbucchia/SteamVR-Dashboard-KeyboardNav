@@ -1,6 +1,7 @@
 {
 	"alwaysActivate": true,
 	"name" : "keyboard_nav",
+	"redirectsDisplay": true,
 
 	"hmd_presence" :
 	[
