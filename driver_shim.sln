@@ -20,6 +20,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		LICENSE = LICENSE
 		.github\workflows\msbuild.yml = .github\workflows\msbuild.yml
 		README.md = README.md
+		base\Register-Driver.bat = base\Register-Driver.bat
+		base\THIRD_PARTY = base\THIRD_PARTY
+		base\Unregister-Driver.bat = base\Unregister-Driver.bat
 		base\resources\input\vrcompositor_bindings_keyboard_nav_hmd.json = base\resources\input\vrcompositor_bindings_keyboard_nav_hmd.json
 	EndProjectSection
 EndProject
