@@ -31,6 +31,8 @@
 namespace {
     using namespace driver_shim;
 
+    static constexpr std::chrono::milliseconds k_MinimumClickDuration{50};
+
     // The HmdShimDriver driver wraps another ITrackedDeviceServerDriver instance with the intent to override
     // properties and behaviors.
     struct HmdShimDriver : public IHmdShimDriver {
@@ -133,7 +135,7 @@ namespace {
 
             DriverLog("Hello from HmdShimDriver::UpdateThread");
             SetThreadDescription(GetCurrentThread(), L"HmdShimDriver_UpdateThread");
-            
+
             while (true) {
                 // Wait for the next time to update.
                 {
@@ -157,8 +159,8 @@ namespace {
                         // Mark as finished.
                         m_clientProcessInfo = {};
 
-                        // Do not restart it right away: when SteamVR is shutting down, it refuses the connection and the
-                        // client exits immediately, over and over. Wait longer when it did not last.
+                        // Do not restart it right away: when SteamVR is shutting down, it refuses the connection and
+                        // the client exits immediately, over and over. Wait longer when it did not last.
                         const auto now = std::chrono::steady_clock::now();
                         const bool exitedQuickly = now - m_clientProcessStartTime < std::chrono::seconds(10);
                         m_nextClientProcessLaunchAttempt =
@@ -203,10 +205,15 @@ namespace {
                     }
                 }
 
-                if (m_sharedMemory && InterlockedExchange(&m_sharedMemory->sendClickEvent, 0)) {
-                    vr::VRDriverInput()->UpdateBooleanComponent(m_clickComponent, true, 0);
-                    m_inClickEvent = true;
-                } else if (m_inClickEvent) {
+                // Hold the button for a minimum time to make sure SteamVR sees it.
+                const auto now = std::chrono::steady_clock::now();
+                if (!m_inClickEvent) {
+                    if (m_sharedMemory && InterlockedExchange(&m_sharedMemory->sendClickEvent, 0)) {
+                        vr::VRDriverInput()->UpdateBooleanComponent(m_clickComponent, true, 0);
+                        m_inClickEvent = true;
+                        m_clickReleaseTime = now + k_MinimumClickDuration;
+                    }
+                } else if (now >= m_clickReleaseTime) {
                     vr::VRDriverInput()->UpdateBooleanComponent(m_clickComponent, false, 0);
                     m_inClickEvent = false;
                 }
@@ -228,6 +235,7 @@ namespace {
         std::chrono::steady_clock::time_point m_clientProcessStartTime = {};
         std::chrono::steady_clock::time_point m_nextClientProcessLaunchAttempt = {};
         bool m_inClickEvent = false;
+        std::chrono::steady_clock::time_point m_clickReleaseTime = {};
     };
 } // namespace
 
