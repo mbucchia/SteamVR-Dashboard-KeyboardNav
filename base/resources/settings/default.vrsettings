@@ -1,5 +1,6 @@
 {
   "driver_keyboard_nav": {
-    "loadPriority": 10001
+    "loadPriority": 10001,
+    "keyboard_click_key": 0
   }
 }

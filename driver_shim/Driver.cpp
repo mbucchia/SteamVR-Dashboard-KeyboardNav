@@ -66,7 +66,20 @@ namespace {
             return vr::k_InterfaceVersions;
         }
 
-        void RunFrame() override {};
+        void RunFrame() override {
+            IHmdShimDriver* const hmdShimDriver = GetHmdShimDriver();
+
+            vr::VREvent_t event;
+            while (vr::VRServerDriverHost()->PollNextEvent(&event, sizeof(event))) {
+                switch (event.eventType) {
+                case vr::VREvent_AnyDriverSettingsChanged:
+                    if (hmdShimDriver) {
+                        hmdShimDriver->UpdateSettings();
+                    }
+                    break;
+                }
+            }
+        };
 
         bool ShouldBlockStandbyMode() override {
             return false;

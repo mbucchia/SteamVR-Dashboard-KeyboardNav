@@ -1,0 +1,20 @@
+{
+  "language_tag": "ja_JP",
+  "Settings_Title": "キーボード ナビゲーション",
+  "Setting_enable": "キーボード ナビゲーションを有効にする",
+  "Setting_enable_On": "はい",
+  "Setting_enable_Off": "いいえ",
+  "Setting_keyboard_click_key": "クリックをシミュレートするキーボードのキー",
+  "Setting_keyboard_click_key_Win": "Windows キー",
+  "Setting_keyboard_click_key_Tab": "Tab",
+  "Setting_keyboard_click_key_ScrollLock": "Scroll Lock",
+  "Setting_keyboard_click_key_Apps": "アプリケーション キー",
+  "Setting_keyboard_click_key_Pause": "Pause/Break",
+  "Setting_keyboard_click_key_Insert": "Insert",
+  "Setting_keyboard_click_key_Home": "Home",
+  "Setting_keyboard_click_key_End": "End",
+  "Setting_keyboard_click_key_LeftCtrl": "左 Ctrl",
+  "Setting_keyboard_click_key_LeftAlt": "左 Alt",
+  "Setting_keyboard_click_key_RightCtrl": "右 Ctrl",
+  "Setting_keyboard_click_key_RightAlt": "右 Alt"
+}

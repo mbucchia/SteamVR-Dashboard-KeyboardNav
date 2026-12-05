@@ -1,0 +1,20 @@
+{
+  "language_tag": "en_US",
+  "Settings_Title": "Keyboard Navigation",
+  "Setting_enable": "Enable Keyboard Navigation",
+  "Setting_enable_On": "Yes",
+  "Setting_enable_Off": "No",
+  "Setting_keyboard_click_key": "Keyboard Key for Simulating Clicks",
+  "Setting_keyboard_click_key_Win": "Windows Keys",
+  "Setting_keyboard_click_key_Tab": "Tab",
+  "Setting_keyboard_click_key_ScrollLock": "Scroll Lock",
+  "Setting_keyboard_click_key_Apps": "Application (Menu) Key",
+  "Setting_keyboard_click_key_Pause": "Pause/Break",
+  "Setting_keyboard_click_key_Insert": "Insert",
+  "Setting_keyboard_click_key_Home": "Home",
+  "Setting_keyboard_click_key_End": "End",
+  "Setting_keyboard_click_key_LeftCtrl": "Left Ctrl",
+  "Setting_keyboard_click_key_LeftAlt": "Left Alt",
+  "Setting_keyboard_click_key_RightCtrl": "Right Ctrl",
+  "Setting_keyboard_click_key_RightAlt": "Right Alt (AltGr)"
+}

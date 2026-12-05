@@ -20,6 +20,8 @@ The 'Windows' key on your keyboard now has two functions:
 
 - A 'click' within the SteamVR Dashboard. Use the blue dot (crosshair) following your head gaze for aiming, then press the 'Windows' key to push a button or click a sub-menu item.
 
+You can use another key instead of the 'Windows' key (for example: Tab, Scroll Lock, Pause/Break, Home, End, Ctrl, Alt or F1 to F13) with the _Keyboard Key for Simulating Clicks_ option in the _Settings_ -> _Keyboard Navigation_ menu of SteamVR. The change takes effect right away.
+
 ## Troubleshooting
 
 Make sure the `keyboard_nav` driver shows up in the _Settings_ -> _Startup/Shutdown_ -> _Manage Add-ons_ menu, and is set to _On_:

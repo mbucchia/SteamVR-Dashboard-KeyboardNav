@@ -26,6 +26,8 @@ namespace shared {
 
     struct SharedMemory {
         uint32_t sendClickEvent;
+        // The virtual-key code of the keyboard key that simulates clicks (0 = both Windows keys).
+        uint32_t keyboardClickKey;
     };
 
 } // namespace shared

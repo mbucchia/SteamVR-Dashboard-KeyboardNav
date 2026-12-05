@@ -1,0 +1,8 @@
+{
+  "en_US": "{keyboard_nav}/localization/localization_en_us.json",
+  "de_DE": "{keyboard_nav}/localization/localization_de_DE.json",
+  "es_ES": "{keyboard_nav}/localization/localization_es_ES.json",
+  "fr_FR": "{keyboard_nav}/localization/localization_fr_FR.json",
+  "ja_JP": "{keyboard_nav}/localization/localization_ja_JP.json",
+  "zh_CN": "{keyboard_nav}/localization/localization_zh_CN.json"
+}

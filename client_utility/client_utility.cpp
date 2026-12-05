@@ -40,22 +40,24 @@ static shared::SharedMemory* g_sharedMemory = nullptr;
 LRESULT __stdcall CallbackProc(int nCode, WPARAM wParam, LPARAM lParam) {
     // Holding a key down repeats WM_KEYDOWN: only act on the first one, until the key is released. Otherwise holding
     // the key toggles the dashboard over and over.
-    static bool isWinKeyDown[2] = {};
+    static bool isKeyDown[256] = {};
 
     PKBDLLHOOKSTRUCT key = (PKBDLLHOOKSTRUCT)lParam;
-    if (nCode == HC_ACTION) {
-        switch (key->vkCode) {
-        case VK_LWIN:
-        case VK_RWIN:
-            {
-                bool& isDown = isWinKeyDown[key->vkCode == VK_LWIN ? 0 : 1];
-                if (wParam == WM_KEYDOWN && !isDown) {
-                    isDown = true;
-                    g_sharedMemory->sendClickEvent = 1;
-                } else if (wParam == WM_KEYUP || wParam == WM_SYSKEYUP) {
-                    isDown = false;
-                }
-                break;
+    if (nCode == HC_ACTION && key->vkCode < ARRAYSIZE(isKeyDown)) {
+        // The key chosen in the settings (0 = both Windows keys).
+        const DWORD clickKey = g_sharedMemory->keyboardClickKey;
+        // With AltGr (Right Alt on some layouts), Windows also sends a fake Left Ctrl (marked in its scan code).
+        const bool isAltGrCtrl = key->vkCode == VK_LCONTROL && (key->scanCode & 0x200);
+        const bool isClickKey = clickKey ? key->vkCode == clickKey && !isAltGrCtrl
+                                         : (key->vkCode == VK_LWIN || key->vkCode == VK_RWIN);
+        if (isClickKey) {
+            bool& isDown = isKeyDown[key->vkCode];
+            // Some keys (eg: F10, Alt) send WM_SYSKEYDOWN.
+            if ((wParam == WM_KEYDOWN || wParam == WM_SYSKEYDOWN) && !isDown) {
+                isDown = true;
+                g_sharedMemory->sendClickEvent = 1;
+            } else if (wParam == WM_KEYUP || wParam == WM_SYSKEYUP) {
+                isDown = false;
             }
         }
     }

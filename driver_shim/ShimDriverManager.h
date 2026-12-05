@@ -31,6 +31,11 @@ namespace driver_shim {
     void InstallShimDriverHook();
     bool IsTargetDriver(void* returnAddress);
 
-    vr::ITrackedDeviceServerDriver* CreateHmdShimDriver(vr::ITrackedDeviceServerDriver* shimmedDriver);
+    struct IHmdShimDriver : public vr::ITrackedDeviceServerDriver {
+        virtual void UpdateSettings() = 0;
+    };
+
+    IHmdShimDriver* CreateHmdShimDriver(vr::ITrackedDeviceServerDriver* shimmedDriver);
+    IHmdShimDriver* GetHmdShimDriver();
 
 } // namespace driver_shim

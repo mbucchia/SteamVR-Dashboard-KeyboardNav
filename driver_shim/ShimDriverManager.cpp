@@ -29,6 +29,8 @@
 namespace {
     using namespace driver_shim;
 
+    IHmdShimDriver* g_hmdShimDriver = nullptr;
+
     DEFINE_DETOUR_FUNCTION(bool,
                            IVRServerDriverHost_TrackedDeviceAdded,
                            vr::IVRServerDriverHost* driverHost,
@@ -48,7 +50,8 @@ namespace {
             TraceLoggingWriteTagged(local, "IVRServerDriverHost_TrackedDeviceAdded", TLArg(true, "IsTargetDriver"));
             if (eDeviceClass == vr::TrackedDeviceClass_HMD) {
                 DriverLog("Shimming new TrackedDeviceClass_HMD with HmdShimDriver");
-                shimmedDriver = CreateHmdShimDriver(pDriver);
+                g_hmdShimDriver = CreateHmdShimDriver(pDriver);
+                shimmedDriver = g_hmdShimDriver;
             }
         }
 
@@ -93,6 +96,10 @@ namespace driver_shim {
         // Any driver.
         return true;
 #endif
+    }
+
+    IHmdShimDriver* GetHmdShimDriver() {
+        return g_hmdShimDriver;
     }
 
 } // namespace driver_shim

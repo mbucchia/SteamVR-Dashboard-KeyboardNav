@@ -1,0 +1,20 @@
+{
+  "language_tag": "de_DE",
+  "Settings_Title": "Tastaturnavigation",
+  "Setting_enable": "Tastaturnavigation aktivieren",
+  "Setting_enable_On": "Ja",
+  "Setting_enable_Off": "Nein",
+  "Setting_keyboard_click_key": "Tastaturtaste zum Simulieren von Klicks",
+  "Setting_keyboard_click_key_Win": "Windows-Tasten",
+  "Setting_keyboard_click_key_Tab": "Tab",
+  "Setting_keyboard_click_key_ScrollLock": "Rollen",
+  "Setting_keyboard_click_key_Apps": "Menütaste",
+  "Setting_keyboard_click_key_Pause": "Pause/Untbr",
+  "Setting_keyboard_click_key_Insert": "Einfg",
+  "Setting_keyboard_click_key_Home": "Pos1",
+  "Setting_keyboard_click_key_End": "Ende",
+  "Setting_keyboard_click_key_LeftCtrl": "Strg links",
+  "Setting_keyboard_click_key_LeftAlt": "Alt links",
+  "Setting_keyboard_click_key_RightCtrl": "Strg rechts",
+  "Setting_keyboard_click_key_RightAlt": "Alt Gr"
+}

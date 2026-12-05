@@ -1,0 +1,20 @@
+{
+  "language_tag": "es_ES",
+  "Settings_Title": "Navegación con teclado",
+  "Setting_enable": "Activar la navegación con teclado",
+  "Setting_enable_On": "Sí",
+  "Setting_enable_Off": "No",
+  "Setting_keyboard_click_key": "Tecla del teclado para simular clics",
+  "Setting_keyboard_click_key_Win": "Teclas de Windows",
+  "Setting_keyboard_click_key_Tab": "Tab",
+  "Setting_keyboard_click_key_ScrollLock": "Bloq Despl",
+  "Setting_keyboard_click_key_Apps": "Tecla de menú",
+  "Setting_keyboard_click_key_Pause": "Pausa/Inter",
+  "Setting_keyboard_click_key_Insert": "Insert",
+  "Setting_keyboard_click_key_Home": "Inicio",
+  "Setting_keyboard_click_key_End": "Fin",
+  "Setting_keyboard_click_key_LeftCtrl": "Ctrl izquierdo",
+  "Setting_keyboard_click_key_LeftAlt": "Alt izquierdo",
+  "Setting_keyboard_click_key_RightCtrl": "Ctrl derecho",
+  "Setting_keyboard_click_key_RightAlt": "Alt Gr"
+}

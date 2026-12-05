@@ -33,7 +33,7 @@ namespace {
 
     // The HmdShimDriver driver wraps another ITrackedDeviceServerDriver instance with the intent to override
     // properties and behaviors.
-    struct HmdShimDriver : public vr::ITrackedDeviceServerDriver {
+    struct HmdShimDriver : public IHmdShimDriver {
         HmdShimDriver(vr::ITrackedDeviceServerDriver* shimmedDevice) : m_shimmedDevice(shimmedDevice) {
             TraceLocalActivity(local);
             TraceLoggingWriteStart(local, "HmdShimDriver_Ctor");
@@ -69,6 +69,7 @@ namespace {
             if (!m_sharedMemory) {
                 DriverLog("Failed to create the shared memory: %d", GetLastError());
             }
+            UpdateSettings();
 
             m_active = true;
             m_updateThread = std::thread(&HmdShimDriver::BackgroundThread, this);
@@ -117,6 +118,13 @@ namespace {
 
         void DebugRequest(const char* pchRequest, char* pchResponseBuffer, uint32_t unResponseBufferSize) override {
             m_shimmedDevice->DebugRequest(pchRequest, pchResponseBuffer, unResponseBufferSize);
+        }
+
+        void UpdateSettings() override {
+            if (m_sharedMemory) {
+                m_sharedMemory->keyboardClickKey =
+                    (uint32_t)vr::VRSettings()->GetInt32("driver_keyboard_nav", "keyboard_click_key");
+            }
         }
 
         void BackgroundThread() {
@@ -224,7 +232,7 @@ namespace {
 } // namespace
 
 namespace driver_shim {
-    vr::ITrackedDeviceServerDriver* CreateHmdShimDriver(vr::ITrackedDeviceServerDriver* shimmedDriver) {
+    IHmdShimDriver* CreateHmdShimDriver(vr::ITrackedDeviceServerDriver* shimmedDriver) {
         return new HmdShimDriver(shimmedDriver);
     }
 
