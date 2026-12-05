@@ -62,7 +62,12 @@ namespace {
             if (m_sharedFileHandle) {
                 m_sharedMemory = (shared::SharedMemory*)MapViewOfFile(
                     m_sharedFileHandle.get(), FILE_MAP_READ | FILE_MAP_WRITE, 0, 0, sizeof(*m_sharedMemory));
-                memset(m_sharedMemory, 0, sizeof(*m_sharedMemory));
+                if (m_sharedMemory) {
+                    memset(m_sharedMemory, 0, sizeof(*m_sharedMemory));
+                }
+            }
+            if (!m_sharedMemory) {
+                DriverLog("Failed to create the shared memory: %d", GetLastError());
             }
 
             m_active = true;
@@ -143,11 +148,23 @@ namespace {
 
                         // Mark as finished.
                         m_clientProcessInfo = {};
+
+                        // Do not restart it right away: when SteamVR is shutting down, it refuses the connection and the
+                        // client exits immediately, over and over. Wait longer when it did not last.
+                        const auto now = std::chrono::steady_clock::now();
+                        const bool exitedQuickly = now - m_clientProcessStartTime < std::chrono::seconds(10);
+                        m_nextClientProcessLaunchAttempt =
+                            now + (exitedQuickly ? std::chrono::seconds(10) : std::chrono::seconds(2));
+                        if (exitedQuickly) {
+                            DriverLog("Client utility exited after %.1f seconds",
+                                      std::chrono::duration<float>(now - m_clientProcessStartTime).count());
+                        }
                     }
                 }
 
                 // Start the shell app if needed.
-                if (!m_clientProcessInfo.dwProcessId) {
+                if (!m_clientProcessInfo.dwProcessId &&
+                    std::chrono::steady_clock::now() >= m_nextClientProcessLaunchAttempt) {
                     HMODULE thisDll = nullptr;
                     GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS |
                                            GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
@@ -169,11 +186,16 @@ namespace {
                                        &info,
                                        &m_clientProcessInfo)) {
                         DriverLog("Failed to start client utility: %d", GetLastError());
+                        m_clientProcessInfo = {};
+                        // Do not retry (and log) on every iteration.
+                        m_nextClientProcessLaunchAttempt = std::chrono::steady_clock::now() + std::chrono::seconds(10);
+                    } else {
+                        CloseHandle(m_clientProcessInfo.hThread);
+                        m_clientProcessStartTime = std::chrono::steady_clock::now();
                     }
-                    CloseHandle(m_clientProcessInfo.hThread);
                 }
 
-                if (InterlockedExchange(&m_sharedMemory->sendClickEvent, 0)) {
+                if (m_sharedMemory && InterlockedExchange(&m_sharedMemory->sendClickEvent, 0)) {
                     vr::VRDriverInput()->UpdateBooleanComponent(m_clickComponent, true, 0);
                     m_inClickEvent = true;
                 } else if (m_inClickEvent) {
@@ -195,6 +217,8 @@ namespace {
         std::atomic<bool> m_active = false;
         std::thread m_updateThread;
         PROCESS_INFORMATION m_clientProcessInfo = {};
+        std::chrono::steady_clock::time_point m_clientProcessStartTime = {};
+        std::chrono::steady_clock::time_point m_nextClientProcessLaunchAttempt = {};
         bool m_inClickEvent = false;
     };
 } // namespace

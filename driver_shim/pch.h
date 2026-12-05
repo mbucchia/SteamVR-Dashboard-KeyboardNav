@@ -30,6 +30,7 @@
 using Microsoft::WRL::ComPtr;
 
 #include <atomic>
+#include <chrono>
 #include <filesystem>
 #include <memory>
 #include <thread>
